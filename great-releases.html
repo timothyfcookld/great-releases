@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Great Releases</title>
+
+    <!-- Fonts: Archivo Black (display) + Space Grotesk (body) from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===========================================
+           CSS CUSTOM PROPERTIES (THEME)
+           Bold Signal: Confident, high-impact, modern
+           =========================================== */
+        :root {
+            /* Colors — Bold Signal preset */
+            --bg-primary: #1a1a1a;
+            --bg-gradient: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            --card-bg: #FF5722;
+            --card-bg-2: #FF6F3D;
+            --card-bg-3: #FFA726;
+            --text-primary: #ffffff;
+            --text-on-card: #1a1a1a;
+            --text-secondary: #9ca3af;
+            --accent-glow: rgba(255, 87, 34, 0.3);
+
+            /* Typography */
+            --font-display: 'Archivo Black', sans-serif;
+            --font-body: 'Space Grotesk', sans-serif;
+
+            /* Animation */
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration-normal: 0.6s;
+        }
+
+        /* ===========================================
+           BASE STYLES
+           =========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            line-height: 1.6;
+        }
+
+        /* ===========================================
+           VIEWPORT FITTING: MANDATORY BASE STYLES
+           Include this ENTIRE file in every presentation.
+           These styles ensure slides fit exactly in the viewport.
+           =========================================== */
+
+        /* 1. Lock html/body to viewport */
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        /* 2. Each slide = exact viewport height */
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh; /* Dynamic viewport height for mobile browsers */
+            overflow: hidden; /* CRITICAL: Prevent ANY overflow */
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* 3. Content container with flex for centering */
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-height: 100%;
+            overflow: hidden; /* Double-protection against overflow */
+            padding: var(--slide-padding);
+        }
+
+        /* 4. ALL typography uses clamp() for responsive scaling */
+        :root {
+            /* Titles scale from mobile to desktop */
+            --title-size: clamp(1.5rem, 5vw, 4rem);
+            --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+            --h3-size: clamp(1rem, 2.5vw, 1.75rem);
+
+            /* Body text */
+            --body-size: clamp(0.75rem, 1.5vw, 1.125rem);
+            --small-size: clamp(0.65rem, 1vw, 0.875rem);
+
+            /* Spacing scales with viewport */
+            --slide-padding: clamp(1rem, 4vw, 4rem);
+            --content-gap: clamp(0.5rem, 2vw, 2rem);
+            --element-gap: clamp(0.25rem, 1vw, 1rem);
+        }
+
+        /* 5. Cards/containers use viewport-relative max sizes */
+        .card, .container, .content-box {
+            max-width: min(90vw, 1000px);
+            max-height: min(80vh, 700px);
+        }
+
+        /* 6. Lists auto-scale with viewport */
+        .feature-list, .bullet-list {
+            gap: clamp(0.4rem, 1vh, 1rem);
+        }
+
+        .feature-list li, .bullet-list li {
+            font-size: var(--body-size);
+            line-height: 1.4;
+        }
+
+        /* 7. Grids adapt to available space */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: clamp(0.5rem, 1.5vw, 1rem);
+        }
+
+        /* 8. Images constrained to viewport */
+        img, .image-container {
+            max-width: 100%;
+            max-height: min(50vh, 400px);
+            object-fit: contain;
+        }
+
+        /* ===========================================
+           RESPONSIVE BREAKPOINTS
+           Aggressive scaling for smaller viewports
+           =========================================== */
+
+        /* Short viewports (< 700px height) */
+        @media (max-height: 700px) {
+            :root {
+                --slide-padding: clamp(0.75rem, 3vw, 2rem);
+                --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+                --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+                --h2-size: clamp(1rem, 3vw, 1.75rem);
+            }
+        }
+
+        /* Very short viewports (< 600px height) */
+        @media (max-height: 600px) {
+            :root {
+                --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+                --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+                --title-size: clamp(1.1rem, 4vw, 2rem);
+                --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+            }
+
+            /* Hide non-essential elements */
+            .nav-dots, .keyboard-hint, .decorative {
+                display: none;
+            }
+        }
+
+        /* Extremely short (landscape phones, < 500px height) */
+        @media (max-height: 500px) {
+            :root {
+                --slide-padding: clamp(0.4rem, 2vw, 1rem);
+                --title-size: clamp(1rem, 3.5vw, 1.5rem);
+                --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+                --body-size: clamp(0.65rem, 1vw, 0.85rem);
+            }
+        }
+
+        /* Narrow viewports (< 600px width) */
+        @media (max-width: 600px) {
+            :root {
+                --title-size: clamp(1.25rem, 7vw, 2.5rem);
+            }
+
+            /* Stack grids vertically */
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===========================================
+           REDUCED MOTION
+           Respect user preferences
+           =========================================== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* ===========================================
+           BOLD SIGNAL LAYOUT
+           Colored card on dark gradient background
+           =========================================== */
+
+        .slide {
+            background: var(--bg-gradient);
+            position: relative;
+        }
+
+        /* Slide numbers — top-left corner */
+        .slide-number {
+            position: absolute;
+            top: clamp(1.5rem, 4vw, 3rem);
+            left: clamp(1.5rem, 4vw, 3rem);
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 8rem);
+            color: rgba(255, 255, 255, 0.08);
+            z-index: 1;
+            line-height: 1;
+        }
+
+        /* Navigation dots — top-right corner */
+        .nav-dots {
+            position: fixed;
+            top: clamp(2rem, 4vw, 3rem);
+            right: clamp(1.5rem, 4vw, 3rem);
+            display: flex;
+            gap: clamp(0.4rem, 0.8vw, 0.6rem);
+            z-index: 1000;
+        }
+
+        .nav-dot {
+            width: clamp(6px, 1vw, 10px);
+            height: clamp(6px, 1vw, 10px);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-expo);
+        }
+
+        .nav-dot.active {
+            background: var(--card-bg);
+            transform: scale(1.2);
+        }
+
+        /* Content card — centered, with colored background */
+        .content-card {
+            background: var(--card-bg);
+            border-radius: clamp(12px, 2vw, 24px);
+            padding: clamp(2rem, 5vw, 4rem);
+            max-width: min(85vw, 900px);
+            margin: 0 auto;
+            color: var(--text-on-card);
+            box-shadow: 0 clamp(20px, 4vh, 40px) clamp(40px, 8vh, 80px) rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 2;
+        }
+
+        .title-slide .content-card {
+            padding: clamp(3rem, 6vw, 5rem);
+        }
+
+        /* Typography */
+        h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            line-height: 0.95;
+            margin-bottom: clamp(0.5rem, 2vw, 1rem);
+            color: var(--text-on-card);
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 5vw, 3.5rem);
+            line-height: 1.1;
+            margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
+            color: var(--text-on-card);
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+        }
+
+        .subtitle {
+            font-family: var(--font-body);
+            font-size: clamp(0.9rem, 1.8vw, 1.3rem);
+            font-weight: 400;
+            color: rgba(26, 26, 26, 0.7);
+            margin-top: clamp(0.5rem, 1.5vw, 1rem);
+        }
+
+        .bullet-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.6rem, 1.5vh, 1.2rem);
+            margin-top: clamp(1rem, 2vh, 1.5rem);
+        }
+
+        .bullet-list li {
+            font-family: var(--font-body);
+            font-size: clamp(0.9rem, 1.8vw, 1.25rem);
+            line-height: 1.5;
+            color: var(--text-on-card);
+            font-weight: 500;
+            padding-left: clamp(1.2rem, 2.5vw, 1.8rem);
+            position: relative;
+        }
+
+        .bullet-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            font-weight: 600;
+            color: rgba(26, 26, 26, 0.5);
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--card-bg);
+            z-index: 9999;
+            transform-origin: left;
+            transition: width 0.3s ease-out;
+        }
+
+        /* ===========================================
+           ANIMATIONS
+           Trigger via .visible class (added by JS on scroll)
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                        transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger children for sequential reveal */
+        .reveal:nth-child(1) { transition-delay: 0.1s; }
+        .reveal:nth-child(2) { transition-delay: 0.2s; }
+        .reveal:nth-child(3) { transition-delay: 0.3s; }
+        .reveal li:nth-child(1) { transition-delay: 0.2s; }
+        .reveal li:nth-child(2) { transition-delay: 0.3s; }
+        .reveal li:nth-child(3) { transition-delay: 0.4s; }
+        .reveal li:nth-child(4) { transition-delay: 0.5s; }
+        .reveal li:nth-child(5) { transition-delay: 0.6s; }
+        .reveal li:nth-child(6) { transition-delay: 0.7s; }
+
+        /* Card entrance animation */
+        .content-card {
+            transition: opacity 0.8s var(--ease-out-expo),
+                        transform 0.8s var(--ease-out-expo);
+        }
+
+        .slide:not(.visible) .content-card {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress bar -->
+    <div class="progress-bar"></div>
+
+    <!-- Navigation dots -->
+    <nav class="nav-dots" aria-label="Slide navigation"></nav>
+
+    <!-- ==========================================
+         TITLE SLIDE
+         ========================================== -->
+    <section class="slide title-slide">
+        <div class="content-card">
+            <h1 class="reveal">Great<br>Releases</h1>
+            <p class="subtitle reveal">The journey from 0-100% to progressive, monitored rollouts</p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 01: Most Teams - Bad Releases
+         ========================================== -->
+    <section class="slide">
+        <div class="slide-number">01</div>
+        <div class="content-card" style="--card-bg: #FF5722;">
+            <h2 class="reveal">Most Teams:<br>Bad Releases</h2>
+            <ul class="bullet-list reveal">
+                <li>Ship from 0 to 100% immediately</li>
+                <li>Very minimal use of feature flagging</li>
+                <li>Ad hoc flagging only for the biggest, riskiest releases</li>
+                <li>No systematic de-risking strategy</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 02: Mature Teams - Good (Not Great)
+         ========================================== -->
+    <section class="slide">
+        <div class="slide-number">02</div>
+        <div class="content-card" style="--card-bg: #FF6F3D;">
+            <h2 class="reveal">Mature Teams:<br>Good (Not Great)</h2>
+            <ul class="bullet-list reveal">
+                <li>Okay ad hoc releases with some progressive rollouts</li>
+                <li>Generic percentage ramp-ups (10%, 25%, 50%, 100%)</li>
+                <li>Rare cases of audience segment targeting</li>
+                <li>Still only flagging ~30% of meaningful production changes</li>
+                <li>Inconsistent feature flag adoption across teams</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 03: Top 1% - Great Releases by Default
+         ========================================== -->
+    <section class="slide">
+        <div class="slide-number">03</div>
+        <div class="content-card" style="--card-bg: #FFA726;">
+            <h2 class="reveal">Top 1% Teams:<br>Great by Default</h2>
+            <ul class="bullet-list reveal">
+                <li>Auto-flagging every major AND minor change</li>
+                <li>Auto-flagging all agent-coded changes</li>
+                <li>Automatic releases via policies and templates</li>
+                <li>Progressive, audience-stage targeted rollouts</li>
+                <li>Monitored with automatic rollback capability</li>
+                <li>All de-risking benefits, zero manual friction</li>
+            </ul>
+        </div>
+    </section>
+
+    <script>
+        /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           Handles navigation, animations, and progress
+           =========================================== */
+        class SlidePresentation {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.currentSlide = 0;
+                this.setupIntersectionObserver();
+                this.setupKeyboardNav();
+                this.setupTouchNav();
+                this.setupProgressBar();
+                this.setupNavDots();
+
+                // Mark first slide as visible immediately
+                this.slides[0].classList.add('visible');
+            }
+
+            setupIntersectionObserver() {
+                // Add .visible class when slides enter viewport
+                // Triggers CSS animations efficiently
+                const options = {
+                    root: null,
+                    threshold: 0.5
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            this.updateCurrentSlide(entry.target);
+                        }
+                    });
+                }, options);
+
+                this.slides.forEach(slide => observer.observe(slide));
+            }
+
+            updateCurrentSlide(slideElement) {
+                const index = Array.from(this.slides).indexOf(slideElement);
+                if (index !== -1) {
+                    this.currentSlide = index;
+                    this.updateNavDots();
+                    this.updateProgressBar();
+                }
+            }
+
+            setupKeyboardNav() {
+                // Arrow keys, Space, Page Up/Down
+                document.addEventListener('keydown', (e) => {
+                    switch(e.key) {
+                        case 'ArrowDown':
+                        case 'ArrowRight':
+                        case ' ':
+                        case 'PageDown':
+                            e.preventDefault();
+                            this.nextSlide();
+                            break;
+                        case 'ArrowUp':
+                        case 'ArrowLeft':
+                        case 'PageUp':
+                            e.preventDefault();
+                            this.prevSlide();
+                            break;
+                        case 'Home':
+                            e.preventDefault();
+                            this.goToSlide(0);
+                            break;
+                        case 'End':
+                            e.preventDefault();
+                            this.goToSlide(this.slides.length - 1);
+                            break;
+                    }
+                });
+            }
+
+            setupTouchNav() {
+                // Touch/swipe support for mobile
+                let touchStartY = 0;
+                let touchEndY = 0;
+
+                document.addEventListener('touchstart', (e) => {
+                    touchStartY = e.changedTouches[0].screenY;
+                }, { passive: true });
+
+                document.addEventListener('touchend', (e) => {
+                    touchEndY = e.changedTouches[0].screenY;
+                    this.handleSwipe();
+                }, { passive: true });
+
+                const handleSwipe = () => {
+                    const swipeThreshold = 50;
+                    const diff = touchStartY - touchEndY;
+
+                    if (Math.abs(diff) > swipeThreshold) {
+                        if (diff > 0) {
+                            this.nextSlide();
+                        } else {
+                            this.prevSlide();
+                        }
+                    }
+                };
+
+                this.handleSwipe = handleSwipe;
+            }
+
+            setupProgressBar() {
+                // Update progress bar on scroll
+                this.progressBar = document.querySelector('.progress-bar');
+                this.updateProgressBar();
+            }
+
+            updateProgressBar() {
+                const progress = (this.currentSlide / (this.slides.length - 1)) * 100;
+                this.progressBar.style.width = `${progress}%`;
+            }
+
+            setupNavDots() {
+                // Generate and manage navigation dots
+                const navContainer = document.querySelector('.nav-dots');
+
+                this.slides.forEach((slide, index) => {
+                    const dot = document.createElement('button');
+                    dot.className = 'nav-dot';
+                    dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+
+                    if (index === 0) {
+                        dot.classList.add('active');
+                    }
+
+                    dot.addEventListener('click', () => {
+                        this.goToSlide(index);
+                    });
+
+                    navContainer.appendChild(dot);
+                });
+
+                this.navDots = document.querySelectorAll('.nav-dot');
+            }
+
+            updateNavDots() {
+                this.navDots.forEach((dot, index) => {
+                    if (index === this.currentSlide) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+
+            nextSlide() {
+                if (this.currentSlide < this.slides.length - 1) {
+                    this.goToSlide(this.currentSlide + 1);
+                }
+            }
+
+            prevSlide() {
+                if (this.currentSlide > 0) {
+                    this.goToSlide(this.currentSlide - 1);
+                }
+            }
+
+            goToSlide(index) {
+                if (index >= 0 && index < this.slides.length) {
+                    this.slides[index].scrollIntoView({ behavior: 'smooth' });
+                    this.currentSlide = index;
+                    this.updateNavDots();
+                    this.updateProgressBar();
+                }
+            }
+        }
+
+        // Initialize presentation
+        new SlidePresentation();
+    </script>
+</body>
+</html>
