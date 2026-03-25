@@ -78,6 +78,7 @@
             scroll-snap-align: start;
             display: flex;
             flex-direction: column;
+            padding-top: 15vh;
             position: relative;
         }
 
@@ -342,9 +343,9 @@
            =========================================== */
         .reveal {
             opacity: 0;
-            transform: translateY(30px);
-            transition: opacity var(--duration-normal) var(--ease-out-expo),
-                        transform var(--duration-normal) var(--ease-out-expo);
+            transform: translateY(80px);
+            transition: opacity 1s var(--ease-out-expo),
+                        transform 1s var(--ease-out-expo);
         }
 
         .slide.visible .reveal {
@@ -353,25 +354,25 @@
         }
 
         /* Stagger children for sequential reveal */
-        .reveal:nth-child(1) { transition-delay: 0.1s; }
-        .reveal:nth-child(2) { transition-delay: 0.2s; }
-        .reveal:nth-child(3) { transition-delay: 0.3s; }
-        .reveal li:nth-child(1) { transition-delay: 0.2s; }
-        .reveal li:nth-child(2) { transition-delay: 0.3s; }
-        .reveal li:nth-child(3) { transition-delay: 0.4s; }
-        .reveal li:nth-child(4) { transition-delay: 0.5s; }
-        .reveal li:nth-child(5) { transition-delay: 0.6s; }
-        .reveal li:nth-child(6) { transition-delay: 0.7s; }
+        .reveal:nth-child(1) { transition-delay: 0.2s; }
+        .reveal:nth-child(2) { transition-delay: 0.4s; }
+        .reveal:nth-child(3) { transition-delay: 0.6s; }
+        .reveal li:nth-child(1) { transition-delay: 0.3s; }
+        .reveal li:nth-child(2) { transition-delay: 0.45s; }
+        .reveal li:nth-child(3) { transition-delay: 0.6s; }
+        .reveal li:nth-child(4) { transition-delay: 0.75s; }
+        .reveal li:nth-child(5) { transition-delay: 0.9s; }
+        .reveal li:nth-child(6) { transition-delay: 1.05s; }
 
         /* Card entrance animation */
         .content-card {
-            transition: opacity 0.8s var(--ease-out-expo),
-                        transform 0.8s var(--ease-out-expo);
+            transition: opacity 1.2s var(--ease-out-expo),
+                        transform 1.2s var(--ease-out-expo);
         }
 
         .slide:not(.visible) .content-card {
             opacity: 0;
-            transform: scale(0.95);
+            transform: scale(0.7) translateY(100px);
         }
     </style>
 </head>
@@ -388,7 +389,7 @@
     <section class="slide title-slide">
         <div class="content-card">
             <h1 class="reveal">Great<br>Releases</h1>
-            <p class="subtitle reveal">The journey from 0-100% to progressive, monitored rollouts</p>
+            <p class="subtitle reveal">The journey from YOLO to progressive, monitored rollouts</p>
         </div>
     </section>
 
@@ -416,11 +417,12 @@
         <div class="content-card" style="--card-bg: #FF6F3D;">
             <h2 class="reveal">Mature Teams:<br>Good (Not Great)</h2>
             <ul class="bullet-list reveal">
-                <li>Okay ad hoc releases with some progressive rollouts</li>
-                <li>Generic percentage ramp-ups (10%, 25%, 50%, 100%)</li>
+                <li>Ad hoc releases with some progressive rollouts</li>
+                <li>Some use of percentage ramp-ups (10%, 25%, 50%, 100%)</li>
                 <li>Rare cases of audience segment targeting</li>
-                <li>Still only flagging ~30% of meaningful production changes</li>
-                <li>Inconsistent feature flag adoption across teams</li>
+                <li>Only flagging ~30% of meaningful production changes</li>
+                <li>Inconsistent feature adoption across teams</li>
+                <li>Unflagged coding agent changes</li>
             </ul>
         </div>
     </section>
