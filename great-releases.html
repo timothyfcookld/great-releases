@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Great Releases</title>
 
-    <!-- Fonts: Archivo Black (display) + Space Grotesk (body) from Google Fonts -->
+    <!-- Fonts: Sohne (display, local) + Space Grotesk (body) from Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
         /* ===========================================
@@ -28,8 +28,8 @@
             --accent-glow: rgba(255, 87, 34, 0.3);
 
             /* Typography */
-            --font-display: 'Archivo Black', sans-serif;
-            --font-body: 'Space Grotesk', sans-serif;
+            --font-display: 'Söhne', sans-serif;
+            --font-body: 'Söhne Leicht', 'Söhne', sans-serif;
 
             /* Animation */
             --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -78,6 +78,7 @@
             scroll-snap-align: start;
             display: flex;
             flex-direction: column;
+            padding-top: 15vh;
             position: relative;
         }
 
@@ -256,8 +257,9 @@
         .content-card {
             background: var(--card-bg);
             border-radius: clamp(12px, 2vw, 24px);
-            padding: clamp(2rem, 5vw, 4rem);
-            max-width: min(85vw, 900px);
+            padding: clamp(2.5rem, 6vw, 5rem);
+            width: min(90vw, 1280px);
+            min-height: clamp(280px, 45vh, 500px);
             margin: 0 auto;
             color: var(--text-on-card);
             box-shadow: 0 clamp(20px, 4vh, 40px) clamp(40px, 8vh, 80px) rgba(0, 0, 0, 0.4);
@@ -266,33 +268,32 @@
         }
 
         .title-slide .content-card {
-            padding: clamp(3rem, 6vw, 5rem);
+            padding: clamp(3.5rem, 7vw, 6rem);
+            width: min(95vw, 1600px);
         }
 
         /* Typography */
         h1 {
             font-family: var(--font-display);
-            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-size: clamp(3.5rem, 10vw, 8rem);
             line-height: 0.95;
             margin-bottom: clamp(0.5rem, 2vw, 1rem);
             color: var(--text-on-card);
-            text-transform: uppercase;
             letter-spacing: -0.02em;
         }
 
         h2 {
             font-family: var(--font-display);
-            font-size: clamp(1.75rem, 5vw, 3.5rem);
+            font-size: clamp(2.5rem, 6vw, 5rem);
             line-height: 1.1;
             margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
             color: var(--text-on-card);
-            text-transform: uppercase;
             letter-spacing: -0.01em;
         }
 
         .subtitle {
             font-family: var(--font-body);
-            font-size: clamp(0.9rem, 1.8vw, 1.3rem);
+            font-size: clamp(1.1rem, 2.5vw, 1.8rem);
             font-weight: 400;
             color: rgba(26, 26, 26, 0.7);
             margin-top: clamp(0.5rem, 1.5vw, 1rem);
@@ -308,12 +309,17 @@
 
         .bullet-list li {
             font-family: var(--font-body);
-            font-size: clamp(0.9rem, 1.8vw, 1.25rem);
+            font-size: clamp(1.1rem, 2.5vw, 1.75rem);
             line-height: 1.5;
-            color: var(--text-on-card);
-            font-weight: 500;
+            color: rgba(26, 26, 26, 0.6);
+            font-weight: 400;
             padding-left: clamp(1.2rem, 2.5vw, 1.8rem);
             position: relative;
+        }
+
+        .bullet-list li strong {
+            font-weight: 800;
+            color: var(--text-on-card);
         }
 
         .bullet-list li::before {
@@ -322,6 +328,56 @@
             left: 0;
             font-weight: 600;
             color: rgba(26, 26, 26, 0.5);
+        }
+
+        /* Summary slide bullet sizing */
+        .summary-bullets li {
+            font-size: clamp(0.95rem, 2vw, 1.45rem);
+        }
+
+        /* ===========================================
+           DARK CARD VARIANT
+           Dark bg with accent gradient glow in top-left
+           =========================================== */
+        .dark-card {
+            background: #131320;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+
+        .dark-card::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -20%;
+            width: 70%;
+            height: 80%;
+            background: radial-gradient(ellipse at center, var(--accent-color, #6366F1) 0%, transparent 70%);
+            opacity: 0.35;
+            pointer-events: none;
+            filter: blur(60px);
+        }
+
+        .dark-card h1,
+        .dark-card h2 {
+            color: #ffffff;
+        }
+
+        .dark-card .subtitle {
+            color: var(--accent-color, rgba(255, 255, 255, 0.6));
+        }
+
+        .dark-card .bullet-list li {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .dark-card .bullet-list li strong {
+            color: #ffffff;
+        }
+
+        .dark-card .bullet-list li::before {
+            color: rgba(255, 255, 255, 0.35);
         }
 
         /* Progress bar */
@@ -342,9 +398,9 @@
            =========================================== */
         .reveal {
             opacity: 0;
-            transform: translateY(30px);
-            transition: opacity var(--duration-normal) var(--ease-out-expo),
-                        transform var(--duration-normal) var(--ease-out-expo);
+            transform: translateY(80px);
+            transition: opacity 1s var(--ease-out-expo),
+                        transform 1s var(--ease-out-expo);
         }
 
         .slide.visible .reveal {
@@ -353,25 +409,189 @@
         }
 
         /* Stagger children for sequential reveal */
-        .reveal:nth-child(1) { transition-delay: 0.1s; }
-        .reveal:nth-child(2) { transition-delay: 0.2s; }
-        .reveal:nth-child(3) { transition-delay: 0.3s; }
-        .reveal li:nth-child(1) { transition-delay: 0.2s; }
-        .reveal li:nth-child(2) { transition-delay: 0.3s; }
-        .reveal li:nth-child(3) { transition-delay: 0.4s; }
-        .reveal li:nth-child(4) { transition-delay: 0.5s; }
-        .reveal li:nth-child(5) { transition-delay: 0.6s; }
-        .reveal li:nth-child(6) { transition-delay: 0.7s; }
+        .reveal:nth-child(1) { transition-delay: 0.2s; }
+        .reveal:nth-child(2) { transition-delay: 0.4s; }
+        .reveal:nth-child(3) { transition-delay: 0.6s; }
+        .reveal li:nth-child(1) { transition-delay: 0.3s; }
+        .reveal li:nth-child(2) { transition-delay: 0.45s; }
+        .reveal li:nth-child(3) { transition-delay: 0.6s; }
+        .reveal li:nth-child(4) { transition-delay: 0.75s; }
+        .reveal li:nth-child(5) { transition-delay: 0.9s; }
+        .reveal li:nth-child(6) { transition-delay: 1.05s; }
 
         /* Card entrance animation */
         .content-card {
-            transition: opacity 0.8s var(--ease-out-expo),
-                        transform 0.8s var(--ease-out-expo);
+            transition: opacity 1.2s var(--ease-out-expo),
+                        transform 1.2s var(--ease-out-expo);
         }
 
         .slide:not(.visible) .content-card {
             opacity: 0;
-            transform: scale(0.95);
+            transform: scale(0.7) translateY(100px);
+        }
+        /* LaunchDarkly logo watermark */
+        .slide-logo {
+            position: absolute;
+            bottom: clamp(1rem, 3vh, 2rem);
+            right: clamp(1rem, 3vw, 2rem);
+            width: clamp(36px, 4.5vw, 60px);
+            height: auto;
+            opacity: 1;
+            z-index: 3;
+        }
+
+        /* ===========================================
+           ROTATING WORD ANIMATION
+           =========================================== */
+        .rotating-word-container {
+            display: inline-block;
+            position: relative;
+            height: 1.15em;
+            overflow: hidden;
+            vertical-align: bottom;
+        }
+
+        .rotating-word-track {
+            display: flex;
+            flex-direction: column;
+            animation: rotateWords 8s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+        }
+
+        .rotating-word {
+            height: 1.15em;
+            display: flex;
+            align-items: center;
+            color: #A855F7;
+            font-style: italic;
+        }
+
+        @keyframes rotateWords {
+            0%, 10%    { transform: translateY(0); }
+            14%, 24%   { transform: translateY(-1.15em); }
+            28%, 38%   { transform: translateY(-2.30em); }
+            42%, 52%   { transform: translateY(-3.45em); }
+            56%, 66%   { transform: translateY(-4.60em); }
+            70%, 80%   { transform: translateY(-5.75em); }
+            84%, 94%   { transform: translateY(-6.90em); }
+            98%, 100%  { transform: translateY(0); }
+        }
+
+        /* Observe slide — dark bg, split layout */
+        .slide-observe {
+            background: linear-gradient(160deg, #1a1a1a 0%, #0f0f0f 100%) !important;
+        }
+
+        .slide-observe .observe-layout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(1rem, 3vw, 3rem);
+            width: 100%;
+            max-width: min(95vw, 1400px);
+            margin: 0 auto;
+            padding: 0 clamp(1.5rem, 4vw, 4rem);
+        }
+
+        .slide-observe .observe-text {
+            flex: 1.2;
+        }
+
+        .slide-observe .observe-text h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 4.5rem);
+            line-height: 1.15;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+        }
+
+        .slide-observe .observe-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Timeline visualization */
+        .observe-timeline {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            position: relative;
+            padding: clamp(0.5rem, 1vh, 1rem) 0;
+        }
+
+        .observe-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background: linear-gradient(to bottom, #6366F1, #A855F7, #EC4899);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .timeline-node {
+            position: relative;
+            z-index: 2;
+            margin: clamp(0.6rem, 1.2vh, 1rem) 0;
+        }
+
+        .timeline-dot {
+            width: clamp(10px, 1.2vw, 14px);
+            height: clamp(10px, 1.2vw, 14px);
+            border-radius: 50%;
+            background: #A855F7;
+            border: 2px solid #1a1a1a;
+        }
+
+        .timeline-card {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: clamp(8px, 1vw, 12px);
+            padding: clamp(0.4rem, 0.8vw, 0.7rem) clamp(0.6rem, 1vw, 0.9rem);
+            white-space: nowrap;
+            font-family: 'Space Grotesk', monospace;
+            font-size: clamp(0.55rem, 1vw, 0.8rem);
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.4;
+        }
+
+        .timeline-card.left {
+            right: calc(50% + clamp(12px, 1.5vw, 20px));
+        }
+
+        .timeline-card.right {
+            left: calc(50% + clamp(12px, 1.5vw, 20px));
+        }
+
+        .timeline-card .card-highlight {
+            background: rgba(251, 146, 60, 0.25);
+            color: #FB923C;
+            padding: 0.05em 0.4em;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .timeline-card .card-warn {
+            color: #FB923C;
+        }
+
+        .timeline-card .card-sub {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: clamp(0.45rem, 0.8vw, 0.65rem);
+        }
+
+        /* LD logo for dark slide */
+        .slide-observe .slide-logo-inline {
+            width: clamp(28px, 3.5vw, 44px);
+            height: auto;
+            opacity: 0.6;
+            margin-bottom: clamp(0.5rem, 1.5vh, 1.5rem);
         }
     </style>
 </head>
@@ -386,19 +606,32 @@
          TITLE SLIDE
          ========================================== -->
     <section class="slide title-slide">
-        <div class="content-card">
-            <h1 class="reveal">Great<br>Releases</h1>
-            <p class="subtitle reveal">The journey from 0-100% to progressive, monitored rollouts</p>
+        <div class="content-card dark-card" style="--accent-color: #A855F7;">
+            <h1 class="reveal">Great releases</h1>
+            <p class="subtitle reveal">The journey to shipping fearlessly on production.</p>
         </div>
+        <svg class="slide-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 214.94"><path fill="#fff" d="M109.8,214.94a4.87,4.87,0,0,1-4.26-2.66,4.5,4.5,0,0,1,.44-4.82l50.49-69.53L68,174.11a4.61,4.61,0,0,1-1.9.41,4.77,4.77,0,0,1-4.52-3.4,4.57,4.57,0,0,1,2-5.21L141.33,120,4.41,112.13a4.69,4.69,0,0,1,0-9.36l137-7.87L63.61,49a4.56,4.56,0,0,1-1.94-5.2,4.74,4.74,0,0,1,4.51-3.4,4.6,4.6,0,0,1,1.9.4L156.5,77,106,7.48a4.56,4.56,0,0,1-.44-4.83A4.84,4.84,0,0,1,109.84,0a4.59,4.59,0,0,1,3.28,1.41L213.77,102.05a7.65,7.65,0,0,1,0,10.8L113.08,213.53A4.59,4.59,0,0,1,109.8,214.94Z"/></svg>
     </section>
 
     <!-- ==========================================
-         SLIDE 01: Most Teams - Bad Releases
+         SLIDE 01: What is a release?
          ========================================== -->
     <section class="slide">
         <div class="slide-number">01</div>
-        <div class="content-card" style="--card-bg: #FF5722;">
-            <h2 class="reveal">Most Teams:<br>Bad Releases</h2>
+        <div class="content-card dark-card" style="--accent-color: #818CF8; width: auto;">
+            <h2 class="reveal">What is a release?</h2>
+            <p class="subtitle reveal" style="font-size: clamp(1.2rem, 2.5vw, 2rem); margin-top: 1rem;">Not a deploy. A release is the <strong style="color: #ffffff;">last mile delivery to customers.</strong></p>
+        </div>
+        <svg class="slide-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 214.94"><path fill="#fff" d="M109.8,214.94a4.87,4.87,0,0,1-4.26-2.66,4.5,4.5,0,0,1,.44-4.82l50.49-69.53L68,174.11a4.61,4.61,0,0,1-1.9.41,4.77,4.77,0,0,1-4.52-3.4,4.57,4.57,0,0,1,2-5.21L141.33,120,4.41,112.13a4.69,4.69,0,0,1,0-9.36l137-7.87L63.61,49a4.56,4.56,0,0,1-1.94-5.2,4.74,4.74,0,0,1,4.51-3.4,4.6,4.6,0,0,1,1.9.4L156.5,77,106,7.48a4.56,4.56,0,0,1-.44-4.83A4.84,4.84,0,0,1,109.84,0a4.59,4.59,0,0,1,3.28,1.41L213.77,102.05a7.65,7.65,0,0,1,0,10.8L113.08,213.53A4.59,4.59,0,0,1,109.8,214.94Z"/></svg>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 02: Most Teams - Bad Releases
+         ========================================== -->
+    <section class="slide">
+        <div class="slide-number">02</div>
+        <div class="content-card dark-card" style="--accent-color: #FF6B4A; width: auto;">
+            <h2 class="reveal">Most teams do<br>bad releases</h2>
             <ul class="bullet-list reveal">
                 <li>Ship from 0 to 100% immediately</li>
                 <li>Very minimal use of feature flagging</li>
@@ -406,32 +639,35 @@
                 <li>No systematic de-risking strategy</li>
             </ul>
         </div>
+        <svg class="slide-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 214.94"><path fill="#fff" d="M109.8,214.94a4.87,4.87,0,0,1-4.26-2.66,4.5,4.5,0,0,1,.44-4.82l50.49-69.53L68,174.11a4.61,4.61,0,0,1-1.9.41,4.77,4.77,0,0,1-4.52-3.4,4.57,4.57,0,0,1,2-5.21L141.33,120,4.41,112.13a4.69,4.69,0,0,1,0-9.36l137-7.87L63.61,49a4.56,4.56,0,0,1-1.94-5.2,4.74,4.74,0,0,1,4.51-3.4,4.6,4.6,0,0,1,1.9.4L156.5,77,106,7.48a4.56,4.56,0,0,1-.44-4.83A4.84,4.84,0,0,1,109.84,0a4.59,4.59,0,0,1,3.28,1.41L213.77,102.05a7.65,7.65,0,0,1,0,10.8L113.08,213.53A4.59,4.59,0,0,1,109.8,214.94Z"/></svg>
     </section>
 
     <!-- ==========================================
-         SLIDE 02: Mature Teams - Good (Not Great)
-         ========================================== -->
-    <section class="slide">
-        <div class="slide-number">02</div>
-        <div class="content-card" style="--card-bg: #FF6F3D;">
-            <h2 class="reveal">Mature Teams:<br>Good (Not Great)</h2>
-            <ul class="bullet-list reveal">
-                <li>Okay ad hoc releases with some progressive rollouts</li>
-                <li>Generic percentage ramp-ups (10%, 25%, 50%, 100%)</li>
-                <li>Rare cases of audience segment targeting</li>
-                <li>Still only flagging ~30% of meaningful production changes</li>
-                <li>Inconsistent feature flag adoption across teams</li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- ==========================================
-         SLIDE 03: Top 1% - Great Releases by Default
+         SLIDE 03: Mature Teams - Good (Not Great)
          ========================================== -->
     <section class="slide">
         <div class="slide-number">03</div>
-        <div class="content-card" style="--card-bg: #FFA726;">
-            <h2 class="reveal">Top 1% Teams:<br>Great by Default</h2>
+        <div class="content-card dark-card" style="--accent-color: #FF8F5A;">
+            <h2 class="reveal">Mature teams:<br>good (not great)</h2>
+            <ul class="bullet-list reveal">
+                <li>Ad hoc releases with some progressive rollouts</li>
+                <li>Some use of percentage ramp-ups (10%, 25%, 50%, 100%)</li>
+                <li>Rare cases of audience segment targeting</li>
+                <li>Only flagging ~30% of meaningful production changes</li>
+                <li>Inconsistent feature adoption across teams</li>
+                <li>Unflagged coding agent changes</li>
+            </ul>
+        </div>
+        <svg class="slide-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 214.94"><path fill="#fff" d="M109.8,214.94a4.87,4.87,0,0,1-4.26-2.66,4.5,4.5,0,0,1,.44-4.82l50.49-69.53L68,174.11a4.61,4.61,0,0,1-1.9.41,4.77,4.77,0,0,1-4.52-3.4,4.57,4.57,0,0,1,2-5.21L141.33,120,4.41,112.13a4.69,4.69,0,0,1,0-9.36l137-7.87L63.61,49a4.56,4.56,0,0,1-1.94-5.2,4.74,4.74,0,0,1,4.51-3.4,4.6,4.6,0,0,1,1.9.4L156.5,77,106,7.48a4.56,4.56,0,0,1-.44-4.83A4.84,4.84,0,0,1,109.84,0a4.59,4.59,0,0,1,3.28,1.41L213.77,102.05a7.65,7.65,0,0,1,0,10.8L113.08,213.53A4.59,4.59,0,0,1,109.8,214.94Z"/></svg>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 04: Top 1% - Great Releases by Default
+         ========================================== -->
+    <section class="slide">
+        <div class="slide-number">04</div>
+        <div class="content-card dark-card" style="--accent-color: #FFB74D;">
+            <h2 class="reveal">Top 1% teams:<br>great by default</h2>
             <ul class="bullet-list reveal">
                 <li>Auto-flagging every major AND minor change</li>
                 <li>Auto-flagging all agent-coded changes</li>
@@ -441,6 +677,584 @@
                 <li>All de-risking benefits, zero manual friction</li>
             </ul>
         </div>
+        <svg class="slide-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 214.94"><path fill="#fff" d="M109.8,214.94a4.87,4.87,0,0,1-4.26-2.66,4.5,4.5,0,0,1,.44-4.82l50.49-69.53L68,174.11a4.61,4.61,0,0,1-1.9.41,4.77,4.77,0,0,1-4.52-3.4,4.57,4.57,0,0,1,2-5.21L141.33,120,4.41,112.13a4.69,4.69,0,0,1,0-9.36l137-7.87L63.61,49a4.56,4.56,0,0,1-1.94-5.2,4.74,4.74,0,0,1,4.51-3.4,4.6,4.6,0,0,1,1.9.4L156.5,77,106,7.48a4.56,4.56,0,0,1-.44-4.83A4.84,4.84,0,0,1,109.84,0a4.59,4.59,0,0,1,3.28,1.41L213.77,102.05a7.65,7.65,0,0,1,0,10.8L113.08,213.53A4.59,4.59,0,0,1,109.8,214.94Z"/></svg>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 05: Great releases are... (Part 1)
+         ========================================== -->
+    <section class="slide">
+        <div class="slide-number">05</div>
+        <div class="content-card dark-card" style="--accent-color: #4CAF50;">
+            <h2 class="reveal">Great releases are...</h2>
+            <ul class="bullet-list summary-bullets reveal">
+                <li><strong>Controlled by a feature flag.</strong> Without this, none of the rest is possible.</li>
+                <li><strong>Tested in production</strong> by your internal team before any customers.</li>
+                <li><strong>Dogfooded company-wide</strong> before customers. If you aren't using it, why should they?</li>
+                <li><strong>Available through early access</strong> so customers can opt in and out with little risk.</li>
+                <li><strong>Progressive and gradual,</strong> not 0 to 100. Increase exposure over time.</li>
+            </ul>
+        </div>
+        <svg class="slide-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 214.94"><path fill="#fff" d="M109.8,214.94a4.87,4.87,0,0,1-4.26-2.66,4.5,4.5,0,0,1,.44-4.82l50.49-69.53L68,174.11a4.61,4.61,0,0,1-1.9.41,4.77,4.77,0,0,1-4.52-3.4,4.57,4.57,0,0,1,2-5.21L141.33,120,4.41,112.13a4.69,4.69,0,0,1,0-9.36l137-7.87L63.61,49a4.56,4.56,0,0,1-1.94-5.2,4.74,4.74,0,0,1,4.51-3.4,4.6,4.6,0,0,1,1.9.4L156.5,77,106,7.48a4.56,4.56,0,0,1-.44-4.83A4.84,4.84,0,0,1,109.84,0a4.59,4.59,0,0,1,3.28,1.41L213.77,102.05a7.65,7.65,0,0,1,0,10.8L113.08,213.53A4.59,4.59,0,0,1,109.8,214.94Z"/></svg>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 06: Great releases are... (Part 2)
+         ========================================== -->
+    <section class="slide">
+        <div class="slide-number">06</div>
+        <div class="content-card dark-card" style="--accent-color: #4CAF50;">
+            <h2 class="reveal">Great releases are...</h2>
+            <ul class="bullet-list summary-bullets reveal">
+                <li><strong>Monitored with guardrail metrics</strong> that are change-specific, not broad app noise.</li>
+                <li><strong>Automated</strong> to reduce friction, ensure steps are followed, and self-heal quickly.</li>
+                <li><strong>Targeted to specific audiences.</strong> Start low-risk, end with change-averse customers.</li>
+                <li><strong>Multi-dimensional,</strong> measuring per device or session while staying consistent per account.</li>
+                <li><strong>Organized atomically</strong> with many small flags, not one giant flag wrapping half your app.</li>
+                <li><strong>As fast or as slow as you want.</strong> Ship in minutes or weeks. You control the pace.</li>
+            </ul>
+        </div>
+        <svg class="slide-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 214.94"><path fill="#fff" d="M109.8,214.94a4.87,4.87,0,0,1-4.26-2.66,4.5,4.5,0,0,1,.44-4.82l50.49-69.53L68,174.11a4.61,4.61,0,0,1-1.9.41,4.77,4.77,0,0,1-4.52-3.4,4.57,4.57,0,0,1,2-5.21L141.33,120,4.41,112.13a4.69,4.69,0,0,1,0-9.36l137-7.87L63.61,49a4.56,4.56,0,0,1-1.94-5.2,4.74,4.74,0,0,1,4.51-3.4,4.6,4.6,0,0,1,1.9.4L156.5,77,106,7.48a4.56,4.56,0,0,1-.44-4.83A4.84,4.84,0,0,1,109.84,0a4.59,4.59,0,0,1,3.28,1.41L213.77,102.05a7.65,7.65,0,0,1,0,10.8L113.08,213.53A4.59,4.59,0,0,1,109.8,214.94Z"/></svg>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 07: The Observability Gap
+         ========================================== -->
+    <section class="slide">
+        <div class="slide-number">07</div>
+        <div class="content-card dark-card" style="--accent-color: #42A5F5; padding: clamp(1.5rem, 4vw, 3.5rem); min-height: calc(200px + clamp(300px, 50vh, 500px));">
+            <div class="reveal" style="margin-bottom: clamp(5rem, 10vh, 8rem);">
+                <h2 style="font-size: clamp(1.2rem, 3vw, 2.5rem); line-height: 1.15;">Releases got smaller but observability stayed <span style="color: #90CAF9;">wide.</span></h2>
+            </div>
+
+            <!-- Timeline visualization -->
+            <div class="reveal" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.6rem, 1.5vw, 1.5rem); margin-top: clamp(1rem, 3vh, 2.5rem); align-items: end;">
+
+                <!-- ANNUAL: one big block fills the whole container -->
+                <div style="display: flex; flex-direction: column; align-items: center; gap: clamp(0.3rem, 0.8vh, 0.6rem);">
+                    <div style="font-family: var(--font-display); font-size: clamp(0.715rem, 1.3vw, 1.04rem); color: rgba(255,255,255,0.7); font-weight: 600; letter-spacing: 0.05em; white-space: nowrap; margin-top: -10px;">Observability</div>
+                    <div style="width: clamp(80px, 13vw, 160px); height: clamp(10px, 1.5vh, 18px); border-left: 2px solid rgba(255,255,255,0.35); border-right: 2px solid rgba(255,255,255,0.35); border-top: 2px solid rgba(255,255,255,0.35); border-radius: clamp(4px, 0.5vw, 6px) clamp(4px, 0.5vw, 6px) 0 0; margin-top: -10px;"></div>
+                    <div style="width: clamp(80px, 13vw, 160px); aspect-ratio: 1; border: 2px dashed rgba(255,255,255,0.2); border-radius: clamp(8px, 1vw, 12px); display: flex; align-items: center; justify-content: center; padding: clamp(6px, 1vw, 12px);">
+                        <div style="width: 100%; height: 100%; background: rgba(255,255,255,0.12); border-radius: clamp(6px, 0.8vw, 10px); display: flex; align-items: center; justify-content: center; font-family: var(--font-body); font-weight: 600; font-size: clamp(0.7rem, 1.3vw, 1.1rem); color: rgba(255,255,255,0.5);">v1.0</div>
+                    </div>
+                    <div style="font-size: clamp(0.6rem, 1vw, 0.85rem); font-weight: 600; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.1em;">Annual</div>
+                </div>
+
+                <!-- QUARTERLY: 2x2 grid, medium blocks -->
+                <div style="display: flex; flex-direction: column; align-items: center; gap: clamp(0.3rem, 0.8vh, 0.6rem);">
+                    <div style="font-family: var(--font-display); font-size: clamp(0.715rem, 1.3vw, 1.04rem); color: rgba(255,255,255,0.7); font-weight: 600; letter-spacing: 0.05em; white-space: nowrap; margin-top: -10px;">Observability</div>
+                    <div style="width: clamp(80px, 13vw, 160px); height: clamp(10px, 1.5vh, 18px); border-left: 2px solid rgba(255,255,255,0.35); border-right: 2px solid rgba(255,255,255,0.35); border-top: 2px solid rgba(255,255,255,0.35); border-radius: clamp(4px, 0.5vw, 6px) clamp(4px, 0.5vw, 6px) 0 0; margin-top: -10px;"></div>
+                    <div style="width: clamp(80px, 13vw, 160px); aspect-ratio: 1; border: 2px dashed rgba(255,255,255,0.2); border-radius: clamp(8px, 1vw, 12px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(4px, 0.5vw, 8px); padding: clamp(6px, 1vw, 12px);">
+                        <div style="background: rgba(255,255,255,0.12); border-radius: clamp(4px, 0.5vw, 6px); display: flex; align-items: center; justify-content: center; font-family: var(--font-body); font-weight: 600; font-size: clamp(0.5rem, 0.9vw, 0.75rem); color: rgba(255,255,255,0.5);">v1</div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: clamp(4px, 0.5vw, 6px); display: flex; align-items: center; justify-content: center; font-family: var(--font-body); font-weight: 600; font-size: clamp(0.5rem, 0.9vw, 0.75rem); color: rgba(255,255,255,0.5);">v2</div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: clamp(4px, 0.5vw, 6px); display: flex; align-items: center; justify-content: center; font-family: var(--font-body); font-weight: 600; font-size: clamp(0.5rem, 0.9vw, 0.75rem); color: rgba(255,255,255,0.5);">v3</div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: clamp(4px, 0.5vw, 6px); display: flex; align-items: center; justify-content: center; font-family: var(--font-body); font-weight: 600; font-size: clamp(0.5rem, 0.9vw, 0.75rem); color: rgba(255,255,255,0.5);">v4</div>
+                    </div>
+                    <div style="font-size: clamp(0.6rem, 1vw, 0.85rem); font-weight: 600; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.1em;">Quarterly</div>
+                </div>
+
+                <!-- AGILE/SPRINT: 3x3 grid, small blocks -->
+                <div style="display: flex; flex-direction: column; align-items: center; gap: clamp(0.3rem, 0.8vh, 0.6rem);">
+                    <div style="font-family: var(--font-display); font-size: clamp(0.715rem, 1.3vw, 1.04rem); color: rgba(255,255,255,0.7); font-weight: 600; letter-spacing: 0.05em; white-space: nowrap; margin-top: -10px;">Observability</div>
+                    <div style="width: clamp(80px, 13vw, 160px); height: clamp(10px, 1.5vh, 18px); border-left: 2px solid rgba(255,255,255,0.35); border-right: 2px solid rgba(255,255,255,0.35); border-top: 2px solid rgba(255,255,255,0.35); border-radius: clamp(4px, 0.5vw, 6px) clamp(4px, 0.5vw, 6px) 0 0; margin-top: -10px;"></div>
+                    <div style="width: clamp(80px, 13vw, 160px); aspect-ratio: 1; border: 2px dashed rgba(255,255,255,0.2); border-radius: clamp(8px, 1vw, 12px); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(3px, 0.4vw, 5px); padding: clamp(6px, 1vw, 12px);">
+                        <div style="background: rgba(255,255,255,0.12); border-radius: clamp(3px, 0.4vw, 5px);"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: clamp(3px, 0.4vw, 5px);"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: clamp(3px, 0.4vw, 5px);"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: clamp(3px, 0.4vw, 5px);"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: clamp(3px, 0.4vw, 5px);"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: clamp(3px, 0.4vw, 5px);"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: clamp(3px, 0.4vw, 5px);"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: clamp(3px, 0.4vw, 5px);"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: clamp(3px, 0.4vw, 5px);"></div>
+                    </div>
+                    <div style="font-size: clamp(0.6rem, 1vw, 0.85rem); font-weight: 600; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.1em;">Sprint</div>
+                </div>
+
+                <!-- CONTINUOUS: 5x5 grid, tiny blocks with overflow -->
+                <div style="display: flex; flex-direction: column; align-items: center; gap: clamp(0.3rem, 0.8vh, 0.6rem);">
+                    <div style="font-family: var(--font-display); font-size: clamp(0.715rem, 1.3vw, 1.04rem); color: rgba(255,255,255,0.7); font-weight: 600; letter-spacing: 0.05em; white-space: nowrap; margin-top: -10px;">Observability</div>
+                    <div style="width: clamp(80px, 13vw, 160px); height: clamp(10px, 1.5vh, 18px); border-left: 2px solid rgba(255,255,255,0.35); border-right: 2px solid rgba(255,255,255,0.35); border-top: 2px solid rgba(255,255,255,0.35); border-radius: clamp(4px, 0.5vw, 6px) clamp(4px, 0.5vw, 6px) 0 0; margin-top: -10px;"></div>
+                    <div style="width: clamp(80px, 13vw, 160px); aspect-ratio: 1; border: 2px dashed rgba(255,255,255,0.2); border-radius: clamp(8px, 1vw, 12px); position: relative; padding: clamp(4px, 0.6vw, 8px); display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(2px, 0.25vw, 3px);">
+                        <div style="background: rgba(144,202,249,0.25); border-radius: 2px;"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: 2px;"></div>
+                        <div style="background: rgba(144,202,249,0.2); border-radius: 2px;"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: 2px;"></div>
+                        <div style="background: rgba(144,202,249,0.18); border-radius: 2px;"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: 2px;"></div>
+                        <div style="background: rgba(144,202,249,0.22); border-radius: 2px;"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: 2px;"></div>
+                        <div style="background: rgba(144,202,249,0.2); border-radius: 2px;"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: 2px;"></div>
+                        <div style="background: rgba(144,202,249,0.18); border-radius: 2px;"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: 2px;"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: 2px;"></div>
+                        <div style="background: rgba(144,202,249,0.25); border-radius: 2px;"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: 2px;"></div>
+                        <div style="background: rgba(144,202,249,0.2); border-radius: 2px;"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: 2px;"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: 2px;"></div>
+                        <div style="background: rgba(144,202,249,0.18); border-radius: 2px;"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: 2px;"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: 2px;"></div>
+                        <div style="background: rgba(144,202,249,0.22); border-radius: 2px;"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: 2px;"></div>
+                        <div style="background: rgba(144,202,249,0.2); border-radius: 2px;"></div>
+                        <div style="background: rgba(255,255,255,0.12); border-radius: 2px;"></div>
+                        <!-- Overflow blocks spilling outside -->
+                        <div style="position: absolute; top: -6%; right: -8%; width: clamp(10px, 1.8vw, 22px); height: clamp(10px, 1.8vw, 22px); background: rgba(144,202,249,0.3); border-radius: 2px;"></div>
+                        <div style="position: absolute; bottom: -5%; left: -7%; width: clamp(8px, 1.5vw, 18px); height: clamp(8px, 1.5vw, 18px); background: rgba(144,202,249,0.2); border-radius: 2px;"></div>
+                        <div style="position: absolute; top: 15%; right: -10%; width: clamp(8px, 1.4vw, 16px); height: clamp(8px, 1.4vw, 16px); background: rgba(144,202,249,0.15); border-radius: 2px;"></div>
+                        <div style="position: absolute; bottom: 20%; left: -9%; width: clamp(9px, 1.6vw, 19px); height: clamp(9px, 1.6vw, 19px); background: rgba(144,202,249,0.18); border-radius: 2px;"></div>
+                    </div>
+                    <div style="font-size: clamp(0.6rem, 1vw, 0.85rem); font-weight: 600; color: #90CAF9; text-transform: uppercase; letter-spacing: 0.1em;">Continuous</div>
+                </div>
+            </div>
+
+        </div>
+        <svg class="slide-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 214.94"><path fill="#fff" d="M109.8,214.94a4.87,4.87,0,0,1-4.26-2.66,4.5,4.5,0,0,1,.44-4.82l50.49-69.53L68,174.11a4.61,4.61,0,0,1-1.9.41,4.77,4.77,0,0,1-4.52-3.4,4.57,4.57,0,0,1,2-5.21L141.33,120,4.41,112.13a4.69,4.69,0,0,1,0-9.36l137-7.87L63.61,49a4.56,4.56,0,0,1-1.94-5.2,4.74,4.74,0,0,1,4.51-3.4,4.6,4.6,0,0,1,1.9.4L156.5,77,106,7.48a4.56,4.56,0,0,1-.44-4.83A4.84,4.84,0,0,1,109.84,0a4.59,4.59,0,0,1,3.28,1.41L213.77,102.05a7.65,7.65,0,0,1,0,10.8L113.08,213.53A4.59,4.59,0,0,1,109.8,214.94Z"/></svg>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 08: Observe at the Size We Change
+         ========================================== -->
+    <section class="slide slide-observe">
+        <div class="slide-number" style="color: rgba(255,255,255,0.05);">08</div>
+        <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 0 clamp(2rem, 6vw, 8rem);">
+            <div class="reveal" style="max-width: min(95vw, 1100px);">
+                <h2 style="font-family: var(--font-display); font-size: clamp(3.5rem, 8vw, 8rem); line-height: 1.15; color: #ffffff; letter-spacing: -0.01em;">Observe at the size<br><span style="white-space: nowrap;">that you <span class="rotating-word-container">
+                        <span class="rotating-word-track">
+                            <span class="rotating-word">change</span>
+                            <span class="rotating-word">ship</span>
+                            <span class="rotating-word">upgrade</span>
+                            <span class="rotating-word">hotfix</span>
+                            <span class="rotating-word">push</span>
+                            <span class="rotating-word">deploy</span>
+                            <span class="rotating-word">release</span>
+                        </span>
+                    </span></span>
+                </h2>
+            </div>
+        </div>
+        <svg class="slide-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 214.94"><path fill="#fff" d="M109.8,214.94a4.87,4.87,0,0,1-4.26-2.66,4.5,4.5,0,0,1,.44-4.82l50.49-69.53L68,174.11a4.61,4.61,0,0,1-1.9.41,4.77,4.77,0,0,1-4.52-3.4,4.57,4.57,0,0,1,2-5.21L141.33,120,4.41,112.13a4.69,4.69,0,0,1,0-9.36l137-7.87L63.61,49a4.56,4.56,0,0,1-1.94-5.2,4.74,4.74,0,0,1,4.51-3.4,4.6,4.6,0,0,1,1.9.4L156.5,77,106,7.48a4.56,4.56,0,0,1-.44-4.83A4.84,4.84,0,0,1,109.84,0a4.59,4.59,0,0,1,3.28,1.41L213.77,102.05a7.65,7.65,0,0,1,0,10.8L113.08,213.53A4.59,4.59,0,0,1,109.8,214.94Z"/></svg>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 09: LaunchDarkly Monitors Changes Directly
+         ========================================== -->
+    <section class="slide slide-observe">
+        <div class="slide-number" style="color: rgba(255,255,255,0.06);">09</div>
+        <div class="observe-layout">
+            <!-- Left: Text -->
+            <div class="observe-text reveal" style="flex: 0.4; align-self: flex-start; padding-top: clamp(1rem, 3vh, 3rem);">
+                <h2 style="font-size: clamp(1.4rem, 3vw, 2.8rem);">Monitor changes directly</h2>
+            </div>
+
+            <!-- Right: Regression chart -->
+            <div class="observe-visual reveal" style="flex: 2.5; align-items: flex-start;">
+                <div style="position: relative; width: 62.5%; aspect-ratio: 4/3;">
+                    <!-- Chart background -->
+                    <div style="position: absolute; inset: 0; background: linear-gradient(145deg, rgba(168,85,247,0.12), rgba(99,102,241,0.08)); border-radius: clamp(10px, 1.5vw, 18px); border: 1px solid rgba(168,85,247,0.25); overflow: hidden;">
+                        <!-- Kill switch / toggle at top-right -->
+                        <!-- Toggle at top-right -->
+                        <div style="position: absolute; top: clamp(8px, 1vh, 14px); right: clamp(10px, 1vw, 16px);">
+                            <div style="width: clamp(28px, 3.5vw, 42px); height: clamp(14px, 1.8vw, 22px); background: rgba(255,255,255,0.15); border-radius: 999px; position: relative;">
+                                <div style="position: absolute; top: 2px; right: 2px; width: clamp(10px, 1.3vw, 18px); height: clamp(10px, 1.3vw, 18px); background: #fff; border-radius: 50%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- SVG chart -->
+                        <svg viewBox="0 0 400 280" style="width: 100%; height: 100%;" preserveAspectRatio="xMidYMid meet">
+                            <!-- Axis labels -->
+                            <text x="14" y="140" fill="rgba(255,255,255,0.35)" font-size="9" font-family="Space Grotesk, sans-serif" transform="rotate(-90, 14, 140)">Regression Threshold</text>
+                            <text x="200" y="270" fill="rgba(255,255,255,0.35)" font-size="10" font-family="Space Grotesk, sans-serif" text-anchor="middle">Time</text>
+
+                            <!-- Regression threshold line (dashed pink) -->
+                            <line x1="50" y1="80" x2="380" y2="80" stroke="#EC4899" stroke-width="2" stroke-dasharray="8,5" opacity="0.7"/>
+
+                            <!-- V1 line (stable, flat-ish) -->
+                            <polyline points="50,210 90,205 130,208 170,203 210,200 250,198 290,200 330,197 370,195"
+                                      fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="375" y="192" fill="rgba(255,255,255,0.45)" font-size="11" font-family="Space Grotesk, sans-serif" font-weight="600">V1</text>
+
+                            <!-- V2 line (starts normal, then regresses upward past threshold) -->
+                            <polyline points="50,180 90,175 130,168 170,155 200,135 220,115 240,98 260,82 280,72 300,63 320,57 340,53 360,50"
+                                      fill="none" stroke="#A855F7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="365" y="46" fill="#A855F7" font-size="11" font-family="Space Grotesk, sans-serif" font-weight="600">V2</text>
+
+                            <!-- Gradient fill under V2 line -->
+                            <defs>
+                                <linearGradient id="v2Fill" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#A855F7" stop-opacity="0.2"/>
+                                    <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                            <polygon points="50,180 90,175 130,168 170,155 200,135 220,115 240,98 260,82 280,72 300,63 320,57 340,53 360,50 360,210 50,210"
+                                     fill="url(#v2Fill)"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom timeline bar -->
+        <div class="reveal" style="position: absolute; bottom: clamp(2rem, 5vh, 4rem); left: 0; right: 0; padding: 0 clamp(2rem, 5vw, 5rem);">
+            <div style="position: relative; height: clamp(50px, 8vh, 80px);">
+                <!-- Time label -->
+                <div style="position: absolute; bottom: 0; left: 0; font-family: var(--font-body); font-size: clamp(0.6rem, 1vw, 0.8rem); color: rgba(255,255,255,0.3);">Time</div>
+                <!-- Baseline -->
+                <div style="position: absolute; bottom: clamp(14px, 2vh, 20px); left: clamp(30px, 4vw, 50px); right: 0; height: 1px; background: rgba(255,255,255,0.12);"></div>
+                <!-- Activity spikes (small blips along the timeline) -->
+                <svg style="position: absolute; bottom: clamp(14px, 2vh, 20px); left: clamp(30px, 4vw, 50px); right: 0; width: calc(100% - clamp(30px, 4vw, 50px)); height: clamp(30px, 5vh, 50px);" viewBox="0 0 800 40" preserveAspectRatio="none">
+                    <polyline points="0,36 15,34 30,37 45,32 55,26 65,33 80,35 95,30 110,34 125,28 135,33 150,36 165,31 175,22 185,30 200,35 215,33 230,27 240,32 255,36 270,34 280,29 290,20 300,28 315,34 330,37 345,33 355,24 362,15 368,24 375,32 390,36 405,34 420,30 435,33 450,36 465,32 475,26 485,33 500,37 515,35 525,28 535,22 545,30 560,35 575,33 590,37 605,31 615,26 625,34 640,37 655,35 670,30 680,25 690,32 705,36 720,34 735,29 745,24 755,31 770,35 785,37 800,36"
+                              fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+                </svg>
+                <!-- Change annotations along the timeline - noisy vertical lines of different colors/heights -->
+                <div style="position: absolute; bottom: clamp(6px, 1vh, 12px); left: clamp(30px, 4vw, 50px); right: 0;">
+                    <div style="position: absolute; left: 2%; bottom: 0;"><div style="width: 1px; height: 14px; background: rgba(255,255,255,0.15);"></div></div>
+                    <div style="position: absolute; left: 5%; bottom: 0;"><div style="width: 1.5px; height: 22px; background: rgba(45,212,191,0.5);"></div></div>
+                    <div style="position: absolute; left: 8.5%; bottom: 0;"><div style="width: 1px; height: 10px; background: rgba(255,255,255,0.12);"></div></div>
+                    <div style="position: absolute; left: 12%; bottom: 0;"><div style="width: 2px; height: 32px; background: rgba(251,146,60,0.55);"></div></div>
+                    <div style="position: absolute; left: 15%; bottom: 0;"><div style="width: 1px; height: 16px; background: rgba(255,255,255,0.18);"></div></div>
+                    <div style="position: absolute; left: 18.5%; bottom: 0;"><div style="width: 1.5px; height: 24px; background: rgba(96,165,250,0.5);"></div></div>
+                    <div style="position: absolute; left: 21%; bottom: 0;"><div style="width: 1px; height: 8px; background: rgba(255,255,255,0.1);"></div></div>
+                    <div style="position: absolute; left: 24%; bottom: 0;"><div style="width: 2px; height: 28px; background: rgba(74,222,128,0.5);"></div></div>
+                    <div style="position: absolute; left: 27.5%; bottom: 0;"><div style="width: 1px; height: 18px; background: rgba(251,113,133,0.45);"></div></div>
+                    <div style="position: absolute; left: 31%; bottom: 0;"><div style="width: 1px; height: 12px; background: rgba(255,255,255,0.15);"></div></div>
+                    <div style="position: absolute; left: 34.5%; bottom: 0;"><div style="width: 2px; height: 36px; background: rgba(250,204,21,0.5);"></div></div>
+                    <div style="position: absolute; left: 37%; bottom: 0;"><div style="width: 1px; height: 14px; background: rgba(96,165,250,0.35);"></div></div>
+                    <div style="position: absolute; left: 40.5%; bottom: 0;"><div style="width: 1px; height: 10px; background: rgba(255,255,255,0.12);"></div></div>
+                    <div style="position: absolute; left: 43%; bottom: 0;"><div style="width: 1.5px; height: 20px; background: rgba(45,212,191,0.45);"></div></div>
+                    <div style="position: absolute; left: 46%; bottom: 0;"><div style="width: 1.5px; height: 26px; background: rgba(251,146,60,0.5);"></div></div>
+                    <!-- HIGHLIGHTED CHANGE: purple circle with glow -->
+                    <div style="position: absolute; left: 49%; bottom: 0; transform: translateX(-50%);">
+                        <div style="width: clamp(16px, 1.8vw, 22px); height: clamp(16px, 1.8vw, 22px); background: transparent; border-radius: 50%; border: 2px solid #A855F7; box-shadow: 0 0 14px rgba(168,85,247,0.5), 0 0 4px rgba(168,85,247,0.3);"></div>
+                    </div>
+                    <div style="position: absolute; left: 53%; bottom: 0;"><div style="width: 2px; height: 30px; background: rgba(251,113,133,0.5);"></div></div>
+                    <div style="position: absolute; left: 56%; bottom: 0;"><div style="width: 1px; height: 12px; background: rgba(255,255,255,0.14);"></div></div>
+                    <div style="position: absolute; left: 59.5%; bottom: 0;"><div style="width: 1px; height: 16px; background: rgba(74,222,128,0.4);"></div></div>
+                    <div style="position: absolute; left: 62%; bottom: 0;"><div style="width: 2px; height: 34px; background: rgba(96,165,250,0.55);"></div></div>
+                    <div style="position: absolute; left: 65.5%; bottom: 0;"><div style="width: 1px; height: 10px; background: rgba(255,255,255,0.12);"></div></div>
+                    <div style="position: absolute; left: 68%; bottom: 0;"><div style="width: 1.5px; height: 22px; background: rgba(250,204,21,0.45);"></div></div>
+                    <div style="position: absolute; left: 71%; bottom: 0;"><div style="width: 1px; height: 14px; background: rgba(251,146,60,0.4);"></div></div>
+                    <div style="position: absolute; left: 74.5%; bottom: 0;"><div style="width: 2px; height: 38px; background: rgba(45,212,191,0.55);"></div></div>
+                    <div style="position: absolute; left: 77%; bottom: 0;"><div style="width: 1px; height: 12px; background: rgba(255,255,255,0.15);"></div></div>
+                    <div style="position: absolute; left: 80%; bottom: 0;"><div style="width: 1.5px; height: 20px; background: rgba(251,113,133,0.45);"></div></div>
+                    <div style="position: absolute; left: 83.5%; bottom: 0;"><div style="width: 2px; height: 28px; background: rgba(74,222,128,0.5);"></div></div>
+                    <div style="position: absolute; left: 86%; bottom: 0;"><div style="width: 1px; height: 10px; background: rgba(255,255,255,0.1);"></div></div>
+                    <div style="position: absolute; left: 89%; bottom: 0;"><div style="width: 1.5px; height: 24px; background: rgba(96,165,250,0.45);"></div></div>
+                    <div style="position: absolute; left: 92.5%; bottom: 0;"><div style="width: 1px; height: 16px; background: rgba(250,204,21,0.4);"></div></div>
+                    <div style="position: absolute; left: 95%; bottom: 0;"><div style="width: 1px; height: 12px; background: rgba(255,255,255,0.14);"></div></div>
+                    <div style="position: absolute; left: 97.5%; bottom: 0;"><div style="width: 2px; height: 26px; background: rgba(251,146,60,0.5);"></div></div>
+                </div>
+            </div>
+        </div>
+        <!-- Connector path: goes up from highlighted circle, bends right, then up into chart -->
+        <svg style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5;" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="connectorGrad" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0%" stop-color="#A855F7" stop-opacity="0.7"/>
+                    <stop offset="40%" stop-color="#A855F7" stop-opacity="0.5"/>
+                    <stop offset="100%" stop-color="#A855F7" stop-opacity="0.15"/>
+                </linearGradient>
+            </defs>
+            <!-- Path: short up from circle, bend right to chart center, then up into chart bottom -->
+            <path d="M 507,923 L 507,850 Q 507,830 527,830 L 535,830 Q 555,830 555,810 L 555,641"
+                  fill="none" stroke="url(#connectorGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="slide-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 214.94"><path fill="#fff" d="M109.8,214.94a4.87,4.87,0,0,1-4.26-2.66,4.5,4.5,0,0,1,.44-4.82l50.49-69.53L68,174.11a4.61,4.61,0,0,1-1.9.41,4.77,4.77,0,0,1-4.52-3.4,4.57,4.57,0,0,1,2-5.21L141.33,120,4.41,112.13a4.69,4.69,0,0,1,0-9.36l137-7.87L63.61,49a4.56,4.56,0,0,1-1.94-5.2,4.74,4.74,0,0,1,4.51-3.4,4.6,4.6,0,0,1,1.9.4L156.5,77,106,7.48a4.56,4.56,0,0,1-.44-4.83A4.84,4.84,0,0,1,109.84,0a4.59,4.59,0,0,1,3.28,1.41L213.77,102.05a7.65,7.65,0,0,1,0,10.8L113.08,213.53A4.59,4.59,0,0,1,109.8,214.94Z"/></svg>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 10: Guardian Vision
+         ========================================== -->
+    <section class="slide">
+        <div class="slide-number">10</div>
+        <div class="content-card dark-card" style="--accent-color: #A855F7; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+
+            <!-- Title -->
+            <div class="reveal" style="margin-bottom: clamp(1rem, 2vh, 1.5rem);">
+                <h2 class="reveal" style="font-size: clamp(1.8rem, 4vw, 3.2rem);">The safety layer for autonomous delivery.</h2>
+            </div>
+
+            <!-- Three Pillars -->
+            <div class="reveal" style="display: flex; gap: clamp(1rem, 2.5vw, 2rem); justify-content: center; width: 100%; max-width: 900px;">
+
+                <!-- Pillar 1: Agent Guardrails -->
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; padding: clamp(1rem, 2vh, 1.5rem); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;">
+                    <div style="width: clamp(36px, 4vw, 52px); height: clamp(36px, 4vw, 52px); border-radius: 50%; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: clamp(0.7rem, 1.2vw, 1rem); font-weight: 600; color: rgba(255,255,255,0.6); margin-bottom: clamp(0.5rem, 1vh, 0.8rem);">1</div>
+                    <div style="font-family: var(--font-display); font-size: clamp(0.85rem, 1.4vw, 1.15rem); font-weight: 600; color: rgba(255,255,255,0.85); margin-bottom: 6px;">Agent Guardrails</div>
+                    <div style="font-size: clamp(0.65rem, 1vw, 0.85rem); color: rgba(255,255,255,0.4); line-height: 1.4;">Tools to de-risk what agents deliver.</div>
+                </div>
+
+                <!-- Pillar 2: Agent-native experience -->
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; padding: clamp(1rem, 2vh, 1.5rem); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;">
+                    <div style="width: clamp(36px, 4vw, 52px); height: clamp(36px, 4vw, 52px); border-radius: 50%; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: clamp(0.7rem, 1.2vw, 1rem); font-weight: 600; color: rgba(255,255,255,0.6); margin-bottom: clamp(0.5rem, 1vh, 0.8rem);">2</div>
+                    <div style="font-family: var(--font-display); font-size: clamp(0.85rem, 1.4vw, 1.15rem); font-weight: 600; color: rgba(255,255,255,0.85); margin-bottom: 6px;">Agent-native experience</div>
+                    <div style="font-size: clamp(0.65rem, 1vw, 0.85rem); color: rgba(255,255,255,0.4); line-height: 1.4;">APIs and workflows designed for autonomous actors</div>
+                </div>
+
+                <!-- Pillar 3: Safe at scale -->
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; padding: clamp(1rem, 2vh, 1.5rem); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;">
+                    <div style="width: clamp(36px, 4vw, 52px); height: clamp(36px, 4vw, 52px); border-radius: 50%; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: clamp(0.7rem, 1.2vw, 1rem); font-weight: 600; color: rgba(255,255,255,0.6); margin-bottom: clamp(0.5rem, 1vh, 0.8rem);">3</div>
+                    <div style="font-family: var(--font-display); font-size: clamp(0.85rem, 1.4vw, 1.15rem); font-weight: 600; color: rgba(255,255,255,0.85); margin-bottom: 6px;">Safe at scale</div>
+                    <div style="font-size: clamp(0.65rem, 1vw, 0.85rem); color: rgba(255,255,255,0.4); line-height: 1.4;">Let teams unlock agents for production without losing sleep</div>
+                </div>
+
+            </div>
+        </div>
+        <svg class="slide-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 214.94"><path fill="#fff" d="M109.8,214.94a4.87,4.87,0,0,1-4.26-2.66,4.5,4.5,0,0,1,.44-4.82l50.49-69.53L68,174.11a4.61,4.61,0,0,1-1.9.41,4.77,4.77,0,0,1-4.52-3.4,4.57,4.57,0,0,1,2-5.21L141.33,120,4.41,112.13a4.69,4.69,0,0,1,0-9.36l137-7.87L63.61,49a4.56,4.56,0,0,1-1.94-5.2,4.74,4.74,0,0,1,4.51-3.4,4.6,4.6,0,0,1,1.9.4L156.5,77,106,7.48a4.56,4.56,0,0,1-.44-4.83A4.84,4.84,0,0,1,109.84,0a4.59,4.59,0,0,1,3.28,1.41L213.77,102.05a7.65,7.65,0,0,1,0,10.8L113.08,213.53A4.59,4.59,0,0,1,109.8,214.94Z"/></svg>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 11: The Flagging Gap
+         ========================================== -->
+    <section class="slide">
+        <div class="slide-number">11</div>
+        <div class="content-card dark-card" style="--accent-color: #A855F7; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+
+            <div class="reveal">
+                <h2 class="reveal" style="font-size: clamp(1.6rem, 3.5vw, 2.8rem); margin-bottom: clamp(0.5rem, 1.5vh, 1rem);">A minority of code changes are feature flagged.</h2>
+                <h2 class="reveal" style="font-size: clamp(1.6rem, 3.5vw, 2.8rem); color: rgba(255,255,255,0.5);">A minority of code changes can be controlled.</h2>
+            </div>
+
+        </div>
+        <svg class="slide-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 214.94"><path fill="#fff" d="M109.8,214.94a4.87,4.87,0,0,1-4.26-2.66,4.5,4.5,0,0,1,.44-4.82l50.49-69.53L68,174.11a4.61,4.61,0,0,1-1.9.41,4.77,4.77,0,0,1-4.52-3.4,4.57,4.57,0,0,1,2-5.21L141.33,120,4.41,112.13a4.69,4.69,0,0,1,0-9.36l137-7.87L63.61,49a4.56,4.56,0,0,1-1.94-5.2,4.74,4.74,0,0,1,4.51-3.4,4.6,4.6,0,0,1,1.9.4L156.5,77,106,7.48a4.56,4.56,0,0,1-.44-4.83A4.84,4.84,0,0,1,109.84,0a4.59,4.59,0,0,1,3.28,1.41L213.77,102.05a7.65,7.65,0,0,1,0,10.8L113.08,213.53A4.59,4.59,0,0,1,109.8,214.94Z"/></svg>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 12: Value Equation
+         ========================================== -->
+    <section class="slide">
+        <div class="slide-number">12</div>
+        <div class="content-card dark-card" style="--accent-color: #A855F7; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+            <div class="reveal" style="font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 3rem); font-weight: 600; color: rgba(255,255,255,0.9); letter-spacing: -0.01em;">
+                <span style="color: rgba(255,255,255,0.9);">(Value of control)</span>
+                <span style="color: rgba(255,255,255,0.35); margin: 0 0.3em;">&ndash;</span>
+                <span style="color: rgba(255,255,255,0.9);">(Friction)</span>
+                <span style="color: rgba(255,255,255,0.35); margin: 0 0.3em;">=</span>
+                <span style="color: #A855F7;">Value</span>
+            </div>
+            <p class="reveal" style="font-size: clamp(0.9rem, 1.6vw, 1.3rem); color: rgba(255,255,255,0.5); margin-top: clamp(1.5rem, 3vh, 2.5rem); max-width: 700px;">What if we can remove the Friction to control and de-risk all code changes?</p>
+        </div>
+        <svg class="slide-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 214.94"><path fill="#fff" d="M109.8,214.94a4.87,4.87,0,0,1-4.26-2.66,4.5,4.5,0,0,1,.44-4.82l50.49-69.53L68,174.11a4.61,4.61,0,0,1-1.9.41,4.77,4.77,0,0,1-4.52-3.4,4.57,4.57,0,0,1,2-5.21L141.33,120,4.41,112.13a4.69,4.69,0,0,1,0-9.36l137-7.87L63.61,49a4.56,4.56,0,0,1-1.94-5.2,4.74,4.74,0,0,1,4.51-3.4,4.6,4.6,0,0,1,1.9.4L156.5,77,106,7.48a4.56,4.56,0,0,1-.44-4.83A4.84,4.84,0,0,1,109.84,0a4.59,4.59,0,0,1,3.28,1.41L213.77,102.05a7.65,7.65,0,0,1,0,10.8L113.08,213.53A4.59,4.59,0,0,1,109.8,214.94Z"/></svg>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 13: Agent Pipeline Timeline
+         ========================================== -->
+    <section class="slide">
+        <div class="slide-number">13</div>
+        <div class="content-card dark-card" style="--accent-color: #E8751A; display: flex; flex-direction: column; justify-content: center;">
+
+            <!-- Title -->
+            <div class="reveal" style="margin-bottom: clamp(1.5rem, 3vh, 2.5rem);">
+                <h2 class="reveal">The auto-flagging pipeline</h2>
+                <p class="subtitle reveal" style="font-size: clamp(0.8rem, 1.4vw, 1.1rem); margin-top: clamp(0.3rem, 0.8vh, 0.6rem);">Every PR is automatically analyzed, flagged when relevant, tested, and validated before each release</p>
+            </div>
+
+            <!-- ROW 1: Understand + Flag + Enrich (steps 1-4) -->
+            <div class="reveal" style="display: flex; flex-direction: column; gap: clamp(0.6rem, 1.5vh, 1.2rem);">
+                <div class="pipeline-row" style="display: flex; justify-content: space-between; position: relative; z-index: 1;">
+
+                    <!-- 1: Flag Researcher -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: clamp(40px, 5vw, 64px); height: clamp(40px, 5vw, 64px); border-radius: 50%; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: clamp(0.7rem, 1.2vw, 1.1rem); font-weight: 600; color: rgba(255,255,255,0.6);">1</div>
+                        <div style="margin-top: clamp(0.5rem, 1vh, 0.8rem); text-align: center;">
+                            <div style="font-family: var(--font-display); font-size: clamp(0.8rem, 1.5vw, 1.2rem); font-weight: 600; color: rgba(255,255,255,0.8);">Flag Researcher</div>
+                            <div style="font-size: clamp(0.6rem, 1vw, 0.9rem); color: rgba(255,255,255,0.4); margin-top: 4px; line-height: 1.3;">Maps code paths and flag patterns</div>
+                        </div>
+                    </div>
+
+                    <!-- 2: Flag Classifier -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: clamp(40px, 5vw, 64px); height: clamp(40px, 5vw, 64px); border-radius: 50%; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: clamp(0.7rem, 1.2vw, 1.1rem); font-weight: 600; color: rgba(255,255,255,0.6);">2</div>
+                        <div style="margin-top: clamp(0.5rem, 1vh, 0.8rem); text-align: center;">
+                            <div style="font-family: var(--font-display); font-size: clamp(0.8rem, 1.5vw, 1.2rem); font-weight: 600; color: rgba(255,255,255,0.8);">Flag Classifier</div>
+                            <div style="font-size: clamp(0.6rem, 1vw, 0.9rem); color: rgba(255,255,255,0.4); margin-top: 4px; line-height: 1.3;">Determines risk and flagging strategy</div>
+                        </div>
+                    </div>
+
+                    <!-- 3: Flag Planner -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: clamp(40px, 5vw, 64px); height: clamp(40px, 5vw, 64px); border-radius: 50%; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; font-size: clamp(0.7rem, 1.2vw, 1.1rem); font-weight: 600; color: rgba(255,255,255,0.6);">3</div>
+                        <div style="margin-top: clamp(0.5rem, 1vh, 0.8rem); text-align: center;">
+                            <div style="font-family: var(--font-display); font-size: clamp(0.8rem, 1.5vw, 1.2rem); font-weight: 600; color: rgba(255,255,255,0.8);">Flag Planner</div>
+                            <div style="font-size: clamp(0.6rem, 1vw, 0.9rem); color: rgba(255,255,255,0.4); margin-top: 4px; line-height: 1.3;">Routes to enrichment agents</div>
+                        </div>
+                    </div>
+
+                    <!-- 4: Flag Agent (highlighted) -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: clamp(40px, 5vw, 64px); height: clamp(40px, 5vw, 64px); border-radius: 50%; background: rgba(232,117,26,0.2); border: 2px solid #E8751A; box-shadow: 0 0 12px rgba(232,117,26,0.4); display: flex; align-items: center; justify-content: center; font-size: clamp(0.7rem, 1.2vw, 1.1rem); font-weight: 600; color: #E8751A;">4</div>
+                        <div style="margin-top: clamp(0.5rem, 1vh, 0.8rem); text-align: center;">
+                            <div style="font-family: var(--font-display); font-size: clamp(0.8rem, 1.5vw, 1.2rem); font-weight: 600; color: #E8751A;">Flag Agent</div>
+                            <div style="font-size: clamp(0.6rem, 1vw, 0.9rem); color: rgba(255,255,255,0.4); margin-top: 4px; line-height: 1.3;">Creates flag and wraps code</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 1 phase labels -->
+                <div style="display: flex; padding: 0 clamp(0.5rem, 2vw, 2rem);">
+                    <div style="flex: 2; text-align: center;">
+                        <div style="font-size: clamp(0.6rem, 1vw, 0.85rem); color: rgba(255,255,255,0.2); text-transform: uppercase; letter-spacing: 0.12em; border-top: 1px solid rgba(255,255,255,0.06); padding-top: clamp(0.3rem, 0.6vh, 0.5rem);">Understand</div>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <div style="font-size: clamp(0.6rem, 1vw, 0.85rem); color: rgba(232,117,26,0.4); text-transform: uppercase; letter-spacing: 0.12em; border-top: 1px solid rgba(232,117,26,0.15); padding-top: clamp(0.3rem, 0.6vh, 0.5rem);">Flag</div>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <div style="font-size: clamp(0.6rem, 1vw, 0.85rem); color: rgba(232,117,26,0.4); text-transform: uppercase; letter-spacing: 0.12em; border-top: 1px solid rgba(232,117,26,0.15); padding-top: clamp(0.3rem, 0.6vh, 0.5rem);">Enrich</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 2: Validate (steps 5-8) -->
+            <div class="reveal" style="margin-top: 100px; display: flex; flex-direction: column; gap: clamp(0.6rem, 1.5vh, 1.2rem);">
+                <div class="pipeline-row" style="display: flex; justify-content: space-between; position: relative; z-index: 1;">
+
+                    <!-- 5: Flag Validation -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: clamp(40px, 5vw, 64px); height: clamp(40px, 5vw, 64px); border-radius: 50%; background: rgba(232,117,26,0.1); border: 2px solid rgba(232,117,26,0.4); display: flex; align-items: center; justify-content: center; font-size: clamp(0.7rem, 1.2vw, 1.1rem); font-weight: 600; color: rgba(232,117,26,0.7);">5</div>
+                        <div style="margin-top: clamp(0.5rem, 1vh, 0.8rem); text-align: center;">
+                            <div style="font-family: var(--font-display); font-size: clamp(0.8rem, 1.5vw, 1.2rem); font-weight: 600; color: rgba(255,255,255,0.8);">Flag Validation</div>
+                            <div style="font-size: clamp(0.6rem, 1vw, 0.9rem); color: rgba(255,255,255,0.4); margin-top: 4px; line-height: 1.3;">Security and compliance review</div>
+                        </div>
+                    </div>
+
+                    <!-- 6: Flag Test -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: clamp(40px, 5vw, 64px); height: clamp(40px, 5vw, 64px); border-radius: 50%; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: clamp(0.7rem, 1.2vw, 1.1rem); font-weight: 600; color: rgba(255,255,255,0.6);">6</div>
+                        <div style="margin-top: clamp(0.5rem, 1vh, 0.8rem); text-align: center;">
+                            <div style="font-family: var(--font-display); font-size: clamp(0.8rem, 1.5vw, 1.2rem); font-weight: 600; color: rgba(255,255,255,0.8);">Flag Test</div>
+                            <div style="font-size: clamp(0.6rem, 1vw, 0.9rem); color: rgba(255,255,255,0.4); margin-top: 4px; line-height: 1.3;">Flag-on/off path tests</div>
+                        </div>
+                    </div>
+
+                    <!-- 7: Flag Docs -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: clamp(40px, 5vw, 64px); height: clamp(40px, 5vw, 64px); border-radius: 50%; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: clamp(0.7rem, 1.2vw, 1.1rem); font-weight: 600; color: rgba(255,255,255,0.6);">7</div>
+                        <div style="margin-top: clamp(0.5rem, 1vh, 0.8rem); text-align: center;">
+                            <div style="font-family: var(--font-display); font-size: clamp(0.8rem, 1.5vw, 1.2rem); font-weight: 600; color: rgba(255,255,255,0.8);">Flag Docs</div>
+                            <div style="font-size: clamp(0.6rem, 1vw, 0.9rem); color: rgba(255,255,255,0.4); margin-top: 4px; line-height: 1.3;">Flag lifecycle docs</div>
+                        </div>
+                    </div>
+
+                    <!-- 8: Flag Quality -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: clamp(40px, 5vw, 64px); height: clamp(40px, 5vw, 64px); border-radius: 50%; background: rgba(76,175,80,0.15); border: 2px solid rgba(76,175,80,0.6); box-shadow: 0 0 10px rgba(76,175,80,0.3); display: flex; align-items: center; justify-content: center; font-size: clamp(0.7rem, 1.2vw, 1.1rem); font-weight: 600; color: rgba(76,175,80,0.9);">&#10003;</div>
+                        <div style="margin-top: clamp(0.5rem, 1vh, 0.8rem); text-align: center;">
+                            <div style="font-family: var(--font-display); font-size: clamp(0.8rem, 1.5vw, 1.2rem); font-weight: 600; color: rgba(76,175,80,0.9);">Flag Quality</div>
+                            <div style="font-size: clamp(0.6rem, 1vw, 0.9rem); color: rgba(255,255,255,0.4); margin-top: 4px; line-height: 1.3;">Auditor + Code Review</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2 phase label -->
+                <div style="padding: 0 clamp(0.5rem, 2vw, 2rem);">
+                    <div style="font-size: clamp(0.6rem, 1vw, 0.85rem); color: rgba(76,175,80,0.4); text-transform: uppercase; letter-spacing: 0.12em; border-top: 1px solid rgba(76,175,80,0.15); padding-top: clamp(0.3rem, 0.6vh, 0.5rem); text-align: center;">Validate</div>
+                </div>
+            </div>
+        </div>
+        <svg class="slide-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 214.94"><path fill="#fff" d="M109.8,214.94a4.87,4.87,0,0,1-4.26-2.66,4.5,4.5,0,0,1,.44-4.82l50.49-69.53L68,174.11a4.61,4.61,0,0,1-1.9.41,4.77,4.77,0,0,1-4.52-3.4,4.57,4.57,0,0,1,2-5.21L141.33,120,4.41,112.13a4.69,4.69,0,0,1,0-9.36l137-7.87L63.61,49a4.56,4.56,0,0,1-1.94-5.2,4.74,4.74,0,0,1,4.51-3.4,4.6,4.6,0,0,1,1.9.4L156.5,77,106,7.48a4.56,4.56,0,0,1-.44-4.83A4.84,4.84,0,0,1,109.84,0a4.59,4.59,0,0,1,3.28,1.41L213.77,102.05a7.65,7.65,0,0,1,0,10.8L113.08,213.53A4.59,4.59,0,0,1,109.8,214.94Z"/></svg>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 14: Auto-Release Pipeline
+         ========================================== -->
+    <section class="slide">
+        <div class="slide-number">14</div>
+        <div class="content-card dark-card" style="--accent-color: #E8751A; display: flex; flex-direction: column; justify-content: center;">
+
+            <!-- Title -->
+            <div class="reveal" style="margin-bottom: clamp(1.5rem, 3vh, 2.5rem);">
+                <h2 class="reveal">The auto-release</h2>
+                <p class="subtitle reveal" style="font-size: clamp(0.8rem, 1.4vw, 1.1rem); margin-top: clamp(0.3rem, 0.8vh, 0.6rem);">All flags are queued up for automatic release based on their classification.</p>
+            </div>
+
+            <!-- ROW 1: Auto-flag ready + Release Classification + Risk Classification (steps 1-3) -->
+            <div class="reveal" style="display: flex; flex-direction: column; gap: clamp(0.6rem, 1.5vh, 1.2rem);">
+                <div class="pipeline-row" style="display: flex; justify-content: space-between; position: relative; z-index: 1;">
+
+                    <!-- 1: Auto-flag ready -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: clamp(40px, 5vw, 64px); height: clamp(40px, 5vw, 64px); border-radius: 50%; background: rgba(76,175,80,0.15); border: 2px solid rgba(76,175,80,0.6); box-shadow: 0 0 10px rgba(76,175,80,0.3); display: flex; align-items: center; justify-content: center; font-size: clamp(0.7rem, 1.2vw, 1.1rem); font-weight: 600; color: rgba(76,175,80,0.9);">&#10003;</div>
+                        <div style="margin-top: clamp(0.5rem, 1vh, 0.8rem); text-align: center;">
+                            <div style="font-family: var(--font-display); font-size: clamp(0.8rem, 1.5vw, 1.2rem); font-weight: 600; color: rgba(76,175,80,0.9);">Auto-flag ready</div>
+                            <div style="font-size: clamp(0.6rem, 1vw, 0.9rem); color: rgba(255,255,255,0.4); margin-top: 4px; line-height: 1.3;">PR flagged, tested, validated</div>
+                        </div>
+                    </div>
+
+                    <!-- 2: Release Classification -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: clamp(40px, 5vw, 64px); height: clamp(40px, 5vw, 64px); border-radius: 50%; background: rgba(232,117,26,0.2); border: 2px solid #E8751A; box-shadow: 0 0 12px rgba(232,117,26,0.4); display: flex; align-items: center; justify-content: center; font-size: clamp(0.7rem, 1.2vw, 1.1rem); font-weight: 600; color: #E8751A;">2</div>
+                        <div style="margin-top: clamp(0.5rem, 1vh, 0.8rem); text-align: center;">
+                            <div style="font-family: var(--font-display); font-size: clamp(0.8rem, 1.5vw, 1.2rem); font-weight: 600; color: #E8751A;">Release Classification</div>
+                            <div style="font-size: clamp(0.6rem, 1vw, 0.9rem); color: rgba(255,255,255,0.4); margin-top: 4px; line-height: 1.3;">Manual or automatic release</div>
+                        </div>
+                    </div>
+
+                    <!-- 3: Risk Classification -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: clamp(40px, 5vw, 64px); height: clamp(40px, 5vw, 64px); border-radius: 50%; background: rgba(232,117,26,0.1); border: 2px solid rgba(232,117,26,0.4); display: flex; align-items: center; justify-content: center; font-size: clamp(0.7rem, 1.2vw, 1.1rem); font-weight: 600; color: rgba(232,117,26,0.7);">3</div>
+                        <div style="margin-top: clamp(0.5rem, 1vh, 0.8rem); text-align: center;">
+                            <div style="font-family: var(--font-display); font-size: clamp(0.8rem, 1.5vw, 1.2rem); font-weight: 600; color: rgba(255,255,255,0.8);">Risk Classification</div>
+                            <div style="font-size: clamp(0.6rem, 1vw, 0.9rem); color: rgba(255,255,255,0.4); margin-top: 4px; line-height: 1.3;">High or low risk</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 1 phase label -->
+                <div style="padding: 0 clamp(0.5rem, 2vw, 2rem);">
+                    <div style="font-size: clamp(0.6rem, 1vw, 0.85rem); color: rgba(232,117,26,0.4); text-transform: uppercase; letter-spacing: 0.12em; border-top: 1px solid rgba(232,117,26,0.15); padding-top: clamp(0.3rem, 0.6vh, 0.5rem); text-align: center;">Classify</div>
+                </div>
+            </div>
+
+            <!-- ROW 2: Branching - Manual Release vs Auto-Release -->
+            <div class="reveal" style="margin-top: 100px; display: flex; flex-direction: column; gap: clamp(0.6rem, 1.5vh, 1.2rem);">
+                <div class="pipeline-row" style="display: flex; justify-content: center; gap: clamp(3rem, 10vw, 14rem); position: relative; z-index: 1;">
+
+                    <!-- Manual Release branch -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; min-width: clamp(120px, 18vw, 220px);">
+                        <div style="font-size: clamp(0.55rem, 0.9vw, 0.75rem); color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: clamp(0.4rem, 0.8vh, 0.6rem);">If tagged as manual</div>
+                        <div style="width: clamp(40px, 5vw, 64px); height: clamp(40px, 5vw, 64px); border-radius: 50%; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div style="margin-top: clamp(0.5rem, 1vh, 0.8rem); text-align: center;">
+                            <div style="font-family: var(--font-display); font-size: clamp(0.8rem, 1.5vw, 1.2rem); font-weight: 600; color: rgba(255,255,255,0.8);">Manual Release</div>
+                            <div style="font-size: clamp(0.6rem, 1vw, 0.9rem); color: rgba(255,255,255,0.4); margin-top: 4px; line-height: 1.3;">Human decides and performs rollout</div>
+                        </div>
+                    </div>
+
+                    <!-- Auto-Release branch -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; min-width: clamp(120px, 18vw, 220px);">
+                        <div style="font-size: clamp(0.55rem, 0.9vw, 0.75rem); color: rgba(232,117,26,0.5); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: clamp(0.4rem, 0.8vh, 0.6rem);">Automatic</div>
+                        <div style="width: clamp(40px, 5vw, 64px); height: clamp(40px, 5vw, 64px); border-radius: 50%; background: rgba(232,117,26,0.2); border: 2px solid #E8751A; box-shadow: 0 0 12px rgba(232,117,26,0.4); display: flex; align-items: center; justify-content: center;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8751A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+                        </div>
+                        <div style="margin-top: clamp(0.5rem, 1vh, 0.8rem); text-align: center;">
+                            <div style="font-family: var(--font-display); font-size: clamp(0.8rem, 1.5vw, 1.2rem); font-weight: 600; color: #E8751A;">Auto-Release</div>
+                            <div style="font-size: clamp(0.6rem, 1vw, 0.9rem); color: rgba(255,255,255,0.4); margin-top: 4px; line-height: 1.3;">Release policy matches the risk profile</div>
+                        </div>
+                    </div>
+
+                    <!-- Auto Flag Cleanup -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; min-width: clamp(120px, 18vw, 220px);">
+                        <div style="font-size: clamp(0.55rem, 0.9vw, 0.75rem); color: rgba(76,175,80,0.5); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: clamp(0.4rem, 0.8vh, 0.6rem);">Cleanup</div>
+                        <div style="width: clamp(40px, 5vw, 64px); height: clamp(40px, 5vw, 64px); border-radius: 50%; background: rgba(76,175,80,0.15); border: 2px solid rgba(76,175,80,0.6); box-shadow: 0 0 10px rgba(76,175,80,0.3); display: flex; align-items: center; justify-content: center; font-size: clamp(0.7rem, 1.2vw, 1.1rem); font-weight: 600; color: rgba(76,175,80,0.9);">&#10003;</div>
+                        <div style="margin-top: clamp(0.5rem, 1vh, 0.8rem); text-align: center;">
+                            <div style="font-family: var(--font-display); font-size: clamp(0.8rem, 1.5vw, 1.2rem); font-weight: 600; color: rgba(76,175,80,0.9);">Auto Flag Cleanup</div>
+                            <div style="font-size: clamp(0.6rem, 1vw, 0.9rem); color: rgba(255,255,255,0.4); margin-top: 4px; line-height: 1.3;">Removes flags after successful rollout</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2 phase label -->
+                <div style="padding: 0 clamp(0.5rem, 2vw, 2rem);">
+                    <div style="font-size: clamp(0.6rem, 1vw, 0.85rem); color: rgba(76,175,80,0.4); text-transform: uppercase; letter-spacing: 0.12em; border-top: 1px solid rgba(76,175,80,0.15); padding-top: clamp(0.3rem, 0.6vh, 0.5rem); text-align: center;">Release</div>
+                </div>
+            </div>
+        </div>
+        <svg class="slide-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 214.94"><path fill="#fff" d="M109.8,214.94a4.87,4.87,0,0,1-4.26-2.66,4.5,4.5,0,0,1,.44-4.82l50.49-69.53L68,174.11a4.61,4.61,0,0,1-1.9.41,4.77,4.77,0,0,1-4.52-3.4,4.57,4.57,0,0,1,2-5.21L141.33,120,4.41,112.13a4.69,4.69,0,0,1,0-9.36l137-7.87L63.61,49a4.56,4.56,0,0,1-1.94-5.2,4.74,4.74,0,0,1,4.51-3.4,4.6,4.6,0,0,1,1.9.4L156.5,77,106,7.48a4.56,4.56,0,0,1-.44-4.83A4.84,4.84,0,0,1,109.84,0a4.59,4.59,0,0,1,3.28,1.41L213.77,102.05a7.65,7.65,0,0,1,0,10.8L113.08,213.53A4.59,4.59,0,0,1,109.8,214.94Z"/></svg>
     </section>
 
     <script>
@@ -595,15 +1409,13 @@
             }
 
             nextSlide() {
-                if (this.currentSlide < this.slides.length - 1) {
-                    this.goToSlide(this.currentSlide + 1);
-                }
+                const next = (this.currentSlide + 1) % this.slides.length;
+                this.goToSlide(next);
             }
 
             prevSlide() {
-                if (this.currentSlide > 0) {
-                    this.goToSlide(this.currentSlide - 1);
-                }
+                const prev = (this.currentSlide - 1 + this.slides.length) % this.slides.length;
+                this.goToSlide(prev);
             }
 
             goToSlide(index) {
@@ -618,6 +1430,7 @@
 
         // Initialize presentation
         new SlidePresentation();
+
     </script>
 </body>
 </html>
